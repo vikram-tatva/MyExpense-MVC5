@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="2339ee9236de4e92abef3ebbd5af0cda" Name="Diagram1">
+        <EntityTypeShape EntityType="DataContext.account" Width="1.5" PointX="5.25" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataContext.category" Width="1.5" PointX="5.25" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataContext.categorytype" Width="1.5" PointX="5.25" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataContext.role" Width="1.5" PointX="0.75" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataContext.transaction" Width="1.5" PointX="5.25" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataContext.user" Width="1.5" PointX="3" PointY="5.375" IsExpanded="true" />
+        <AssociationConnector Association="DataContext.fk_createdby1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataContext.fk_lastupdatedby1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataContext.fk_createdby3" ManuallyRouted="false" />
+        <AssociationConnector Association="DataContext.fk_lastupdatedby3" ManuallyRouted="false" />
+        <AssociationConnector Association="DataContext.fk_createdby2" ManuallyRouted="false" />
+        <AssociationConnector Association="DataContext.fk_lastupdatedby2" ManuallyRouted="false" />
+        <AssociationConnector Association="DataContext.fk_roleid" ManuallyRouted="false" />
+        <AssociationConnector Association="DataContext.fk_createdby4" ManuallyRouted="false" />
+        <AssociationConnector Association="DataContext.fk_lastupdatedby4" ManuallyRouted="false" />
+        <AssociationConnector Association="DataContext.fk_createdby" ManuallyRouted="false" />
+        <AssociationConnector Association="DataContext.fk_lastupdatedby" ManuallyRouted="false" />
+        <AssociationConnector Association="DataContext.fk_categorytypeid" />
+        <AssociationConnector Association="DataContext.fk_categoryid" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
