@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="DataContext.Store" Provider="Npgsql" ProviderManifestToken="17.5" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="DataContext.Store" Provider="Npgsql" ProviderManifestToken="17.5" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="accounts">
           <Key>
             <PropertyRef Name="accountid" />
@@ -26,7 +26,7 @@
           </Key>
           <Property Name="categoryid" Type="uuid" Nullable="false" />
           <Property Name="categoryname" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="categorytypeuuid" Type="uuid" Nullable="false" />
+          <Property Name="categorytypeid" Type="uuid" Nullable="false" />
           <Property Name="createdby" Type="uuid" />
           <Property Name="createddate" Type="timestamp" />
           <Property Name="lastupdatedby" Type="uuid" />
@@ -82,6 +82,30 @@
           <Property Name="lastupdatedby" Type="uuid" />
           <Property Name="lastupdateddate" Type="timestamp" />
         </EntityType>
+        <Association Name="fk_categoryid">
+          <End Role="categories" Type="Self.categories" Multiplicity="1" />
+          <End Role="transactions" Type="Self.transactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="categories">
+              <PropertyRef Name="categoryid" />
+            </Principal>
+            <Dependent Role="transactions">
+              <PropertyRef Name="categoryid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_categorytypeid">
+          <End Role="categorytypes" Type="Self.categorytypes" Multiplicity="1" />
+          <End Role="categories" Type="Self.categories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="categorytypes">
+              <PropertyRef Name="categorytypeid" />
+            </Principal>
+            <Dependent Role="categories">
+              <PropertyRef Name="categorytypeid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="fk_createdby">
           <End Role="users" Type="Self.users" Multiplicity="0..1" />
           <End Role="users1" Type="Self.users" Multiplicity="*" />
@@ -221,6 +245,14 @@
           <EntitySet Name="roles" EntityType="Self.roles" Schema="public" store:Type="Tables" />
           <EntitySet Name="transactions" EntityType="Self.transactions" Schema="public" store:Type="Tables" />
           <EntitySet Name="users" EntityType="Self.users" Schema="public" store:Type="Tables" />
+          <AssociationSet Name="fk_categoryid" Association="Self.fk_categoryid">
+            <End Role="categories" EntitySet="categories" />
+            <End Role="transactions" EntitySet="transactions" />
+          </AssociationSet>
+          <AssociationSet Name="fk_categorytypeid" Association="Self.fk_categorytypeid">
+            <End Role="categorytypes" EntitySet="categorytypes" />
+            <End Role="categories" EntitySet="categories" />
+          </AssociationSet>
           <AssociationSet Name="fk_createdby" Association="Self.fk_createdby">
             <End Role="users" EntitySet="users" />
             <End Role="users1" EntitySet="users" />
@@ -266,8 +298,7 @@
             <End Role="users" EntitySet="users" />
           </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="DataContext" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -294,13 +325,15 @@
           </Key>
           <Property Name="categoryid" Type="Guid" Nullable="false" />
           <Property Name="categoryname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="categorytypeuuid" Type="Guid" Nullable="false" />
           <Property Name="createdby" Type="Guid" />
           <Property Name="createddate" Type="DateTime" Precision="6" />
           <Property Name="lastupdatedby" Type="Guid" />
           <Property Name="lastupdateddate" Type="DateTime" Precision="6" />
           <NavigationProperty Name="user" Relationship="Self.fk_createdby3" FromRole="categories" ToRole="users" />
           <NavigationProperty Name="user1" Relationship="Self.fk_lastupdatedby3" FromRole="categories" ToRole="users" />
+          <Property Name="categorytypeid" Type="Guid" Nullable="false" />
+          <NavigationProperty Name="categorytype" Relationship="DataContext.fk_categorytypeid" FromRole="category" ToRole="categorytype" />
+          <NavigationProperty Name="transactions" Relationship="DataContext.fk_categoryid" FromRole="category" ToRole="transaction" />
         </EntityType>
         <EntityType Name="categorytype">
           <Key>
@@ -314,6 +347,7 @@
           <Property Name="lastupdateddate" Type="DateTime" Precision="6" />
           <NavigationProperty Name="user" Relationship="Self.fk_createdby2" FromRole="categorytypes" ToRole="users" />
           <NavigationProperty Name="user1" Relationship="Self.fk_lastupdatedby2" FromRole="categorytypes" ToRole="users" />
+          <NavigationProperty Name="categories" Relationship="DataContext.fk_categorytypeid" FromRole="categorytype" ToRole="category" />
         </EntityType>
         <EntityType Name="role">
           <Key>
@@ -337,6 +371,7 @@
           <Property Name="lastupdateddate" Type="DateTime" Precision="6" />
           <NavigationProperty Name="user" Relationship="Self.fk_createdby4" FromRole="transactions" ToRole="users" />
           <NavigationProperty Name="user1" Relationship="Self.fk_lastupdatedby4" FromRole="transactions" ToRole="users" />
+          <NavigationProperty Name="category" Relationship="DataContext.fk_categoryid" FromRole="transaction" ToRole="category" />
         </EntityType>
         <EntityType Name="user">
           <Key>
@@ -553,7 +588,39 @@
             <End Role="users" EntitySet="users" />
             <End Role="users1" EntitySet="users" />
           </AssociationSet>
+          <AssociationSet Name="fk_categorytypeid" Association="DataContext.fk_categorytypeid">
+            <End Role="categorytype" EntitySet="categorytypes" />
+            <End Role="category" EntitySet="categories" />
+          </AssociationSet>
+          <AssociationSet Name="fk_categoryid" Association="DataContext.fk_categoryid">
+            <End Role="category" EntitySet="categories" />
+            <End Role="transaction" EntitySet="transactions" />
+          </AssociationSet>
         </EntityContainer>
+        <Association Name="fk_categorytypeid">
+          <End Type="DataContext.categorytype" Role="categorytype" Multiplicity="1" />
+          <End Type="DataContext.category" Role="category" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="categorytype">
+              <PropertyRef Name="categorytypeid" />
+            </Principal>
+            <Dependent Role="category">
+              <PropertyRef Name="categorytypeid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_categoryid">
+          <End Type="DataContext.category" Role="category" Multiplicity="1" />
+          <End Type="DataContext.transaction" Role="transaction" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="category">
+              <PropertyRef Name="categoryid" />
+            </Principal>
+            <Dependent Role="transaction">
+              <PropertyRef Name="categoryid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -579,9 +646,9 @@
           <EntitySetMapping Name="categories">
             <EntityTypeMapping TypeName="DataContext.category">
               <MappingFragment StoreEntitySet="categories">
+                <ScalarProperty Name="categorytypeid" ColumnName="categorytypeid" />
                 <ScalarProperty Name="categoryid" ColumnName="categoryid" />
                 <ScalarProperty Name="categoryname" ColumnName="categoryname" />
-                <ScalarProperty Name="categorytypeuuid" ColumnName="categorytypeuuid" />
                 <ScalarProperty Name="createdby" ColumnName="createdby" />
                 <ScalarProperty Name="createddate" ColumnName="createddate" />
                 <ScalarProperty Name="lastupdatedby" ColumnName="lastupdatedby" />

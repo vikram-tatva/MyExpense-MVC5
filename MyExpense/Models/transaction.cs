@@ -25,5 +25,6 @@ namespace MyExpense.Models
     
         public virtual user user { get; set; }
         public virtual user user1 { get; set; }
+        public virtual category category { get; set; }
     }
 }

@@ -22,6 +22,8 @@
         <AssociationConnector Association="DataContext.fk_lastupdatedby4" ManuallyRouted="false" />
         <AssociationConnector Association="DataContext.fk_createdby" ManuallyRouted="false" />
         <AssociationConnector Association="DataContext.fk_lastupdatedby" ManuallyRouted="false" />
+        <AssociationConnector Association="DataContext.fk_categorytypeid" />
+        <AssociationConnector Association="DataContext.fk_categoryid" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

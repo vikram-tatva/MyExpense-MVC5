@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
 
-namespace MyExpense.Models.Metadata
+namespace MyExpense.Models
 {
     [MetadataType(typeof(UserMedadata))]
     public partial class user { }
@@ -44,5 +44,11 @@ namespace MyExpense.Models.Metadata
         [Phone(ErrorMessage = "Invalid Contact Number.")]
         [Display(Name = "Contact Number")]
         public string contactno { get; set; }
+
+        [Display(Name = "Active Status")]
+        public Nullable<bool> isactive { get; set; }
+
+        [Display(Name = "User Locked")]
+        public Nullable<bool> islocked { get; set; }
     }
 }

@@ -1,0 +1,57 @@
+﻿@model MyExpense.Models.account
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>account</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.accountname)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.accountname)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.balance)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.balance)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.accountnumber)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.accountnumber)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.bankname)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.bankname)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.isactive)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.isactive)
+        </dd>
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.accountid }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

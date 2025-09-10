@@ -19,6 +19,7 @@ namespace MyExpense.Models
         [Required(ErrorMessage = "Balance is required")]
         [Range(typeof(decimal), "0.01", "99999999.99", ErrorMessage = "Balance must be between 0.01 and 99,999,999.99")]
         [Display(Name = "Balance")]
+        [DataType(DataType.Currency)]
         public decimal balance { get; set; }
 
         [MaxLength(40, ErrorMessage = "Account Number cannot exceed 40 characters")]
@@ -28,5 +29,8 @@ namespace MyExpense.Models
         [MaxLength(100, ErrorMessage = "Bank Name cannot exceed 100 characters")]
         [Display(Name = "Bank Name")]
         public string bankname { get; set; }
+
+        [Display(Name = "Account Status")]
+        public Nullable<bool> isactive { get; set; }
     }
 }

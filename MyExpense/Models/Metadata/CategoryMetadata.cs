@@ -18,6 +18,6 @@ namespace MyExpense.Models
 
         [Required(ErrorMessage = "Category Type is required")]
         [Display(Name = "Category Type")]
-        public Guid categorytypeuuid { get; set; }
+        public Guid categorytypeid { get; set; }
     }
 }

@@ -1,0 +1,36 @@
+﻿@model IEnumerable<MyExpense.Models.categorytype>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.categorytypename)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.categorytypename)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.createddate)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.categorytypeid }) |
+            @Html.ActionLink("Details", "Details", new { id=item.categorytypeid }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.categorytypeid })
+        </td>
+    </tr>
+}
+
+</table>

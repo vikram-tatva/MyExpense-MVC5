@@ -14,15 +14,24 @@ namespace MyExpense.Models
     
     public partial class category
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public category()
+        {
+            this.transactions = new HashSet<transaction>();
+        }
+    
         public System.Guid categoryid { get; set; }
         public string categoryname { get; set; }
-        public System.Guid categorytypeuuid { get; set; }
         public Nullable<System.Guid> createdby { get; set; }
         public Nullable<System.DateTime> createddate { get; set; }
         public Nullable<System.Guid> lastupdatedby { get; set; }
         public Nullable<System.DateTime> lastupdateddate { get; set; }
+        public System.Guid categorytypeid { get; set; }
     
         public virtual user user { get; set; }
         public virtual user user1 { get; set; }
+        public virtual categorytype categorytype { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<transaction> transactions { get; set; }
     }
 }

@@ -14,6 +14,12 @@ namespace MyExpense.Models
     
     public partial class categorytype
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public categorytype()
+        {
+            this.categories = new HashSet<category>();
+        }
+    
         public System.Guid categorytypeid { get; set; }
         public string categorytypename { get; set; }
         public Nullable<System.Guid> createdby { get; set; }
@@ -23,5 +29,7 @@ namespace MyExpense.Models
     
         public virtual user user { get; set; }
         public virtual user user1 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<category> categories { get; set; }
     }
 }
