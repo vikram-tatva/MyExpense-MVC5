@@ -193,7 +193,12 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>MEDataModel.edmx</DependentUpon>
     </Compile>
+    <Compile Include="Models\Metadata\AccountMetadata.cs" />
+    <Compile Include="Models\Metadata\CategoryMetadata.cs" />
+    <Compile Include="Models\Metadata\CategoryTypeMetadata.cs" />
     <Compile Include="Models\Metadata\RoleMetadata.cs" />
+    <Compile Include="Models\Metadata\TransactionMetadata.cs" />
+    <Compile Include="Models\Metadata\UserMedadata.cs" />
     <Compile Include="Models\role.cs">
       <DependentUpon>MEDataModel.tt</DependentUpon>
     </Compile>

@@ -15,6 +15,7 @@ namespace MyExpense.Models
     {
         [Required(ErrorMessage = "Role name is required")]
         [StringLength(50, ErrorMessage = "Role name cannot be longer than 50 characters")]
+        [Display(Name = "User Role")]
         public string rolename { get; set; }
     }
 }
