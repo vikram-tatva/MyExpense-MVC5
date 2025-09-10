@@ -1,0 +1,669 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="DataContext.Store" Provider="Npgsql" ProviderManifestToken="17.5" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="accounts">
+          <Key>
+            <PropertyRef Name="accountid" />
+          </Key>
+          <Property Name="accountid" Type="uuid" Nullable="false" />
+          <Property Name="accountname" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="balance" Type="numeric" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="accountnumber" Type="varchar" MaxLength="40" />
+          <Property Name="bankname" Type="varchar" MaxLength="100" />
+          <Property Name="isactive" Type="bool" Nullable="false" />
+          <Property Name="createdby" Type="uuid" Nullable="false" />
+          <Property Name="createddate" Type="timestamp" Nullable="false" />
+          <Property Name="lastupdatedby" Type="uuid" />
+          <Property Name="lastupdateddate" Type="timestamp" />
+        </EntityType>
+        <EntityType Name="categories">
+          <Key>
+            <PropertyRef Name="categoryid" />
+          </Key>
+          <Property Name="categoryid" Type="uuid" Nullable="false" />
+          <Property Name="categoryname" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="categorytypeuuid" Type="uuid" Nullable="false" />
+          <Property Name="createdby" Type="uuid" Nullable="false" />
+          <Property Name="createddate" Type="timestamp" Nullable="false" />
+          <Property Name="lastupdatedby" Type="uuid" />
+          <Property Name="lastupdateddate" Type="timestamp" />
+        </EntityType>
+        <EntityType Name="categorytypes">
+          <Key>
+            <PropertyRef Name="categorytypeid" />
+          </Key>
+          <Property Name="categorytypeid" Type="uuid" Nullable="false" />
+          <Property Name="categorytypename" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="createdby" Type="uuid" Nullable="false" />
+          <Property Name="createddate" Type="timestamp" Nullable="false" />
+          <Property Name="lastupdatedby" Type="uuid" />
+          <Property Name="lastupdateddate" Type="timestamp" />
+        </EntityType>
+        <EntityType Name="roles">
+          <Key>
+            <PropertyRef Name="roleid" />
+          </Key>
+          <Property Name="roleid" Type="uuid" Nullable="false" />
+          <Property Name="rolename" Type="varchar" MaxLength="30" Nullable="false" />
+        </EntityType>
+        <EntityType Name="transactions">
+          <Key>
+            <PropertyRef Name="transactionid" />
+          </Key>
+          <Property Name="transactionid" Type="uuid" Nullable="false" />
+          <Property Name="description" Type="varchar" MaxLength="300" Nullable="false" />
+          <Property Name="amount" Type="numeric" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="categoryid" Type="uuid" Nullable="false" />
+          <Property Name="createdby" Type="uuid" Nullable="false" />
+          <Property Name="createddate" Type="timestamp" Nullable="false" />
+          <Property Name="lastupdatedby" Type="uuid" />
+          <Property Name="lastupdateddate" Type="timestamp" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="userid" />
+          </Key>
+          <Property Name="userid" Type="uuid" Nullable="false" />
+          <Property Name="firstname" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="lastname" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="roleid" Type="uuid" Nullable="false" />
+          <Property Name="username" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="email" Type="varchar" MaxLength="100" />
+          <Property Name="contactno" Type="varchar" MaxLength="15" />
+          <Property Name="password" Type="varchar" MaxLength="200" />
+          <Property Name="isactive" Type="bool" Nullable="false" />
+          <Property Name="islocked" Type="bool" Nullable="false" />
+          <Property Name="createdby" Type="uuid" Nullable="false" />
+          <Property Name="createddate" Type="timestamp" Nullable="false" />
+          <Property Name="lastupdatedby" Type="uuid" />
+          <Property Name="lastupdateddate" Type="timestamp" />
+        </EntityType>
+        <Association Name="fk_createdby">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="users1" Type="Self.users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="users1">
+              <PropertyRef Name="createdby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_createdby1">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="accounts" Type="Self.accounts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="accounts">
+              <PropertyRef Name="createdby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_createdby2">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="categorytypes" Type="Self.categorytypes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="categorytypes">
+              <PropertyRef Name="createdby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_createdby3">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="categories" Type="Self.categories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="categories">
+              <PropertyRef Name="createdby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_createdby4">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="transactions" Type="Self.transactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="transactions">
+              <PropertyRef Name="createdby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_lastupdatedby">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="users1" Type="Self.users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="users1">
+              <PropertyRef Name="lastupdatedby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_lastupdatedby1">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="accounts" Type="Self.accounts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="accounts">
+              <PropertyRef Name="lastupdatedby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_lastupdatedby2">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="categorytypes" Type="Self.categorytypes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="categorytypes">
+              <PropertyRef Name="lastupdatedby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_lastupdatedby3">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="categories" Type="Self.categories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="categories">
+              <PropertyRef Name="lastupdatedby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_lastupdatedby4">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="transactions" Type="Self.transactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="transactions">
+              <PropertyRef Name="lastupdatedby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_roleid">
+          <End Role="roles" Type="Self.roles" Multiplicity="1" />
+          <End Role="users" Type="Self.users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="roles">
+              <PropertyRef Name="roleid" />
+            </Principal>
+            <Dependent Role="users">
+              <PropertyRef Name="roleid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DataContextStoreContainer">
+          <EntitySet Name="accounts" EntityType="Self.accounts" Schema="public" store:Type="Tables" />
+          <EntitySet Name="categories" EntityType="Self.categories" Schema="public" store:Type="Tables" />
+          <EntitySet Name="categorytypes" EntityType="Self.categorytypes" Schema="public" store:Type="Tables" />
+          <EntitySet Name="roles" EntityType="Self.roles" Schema="public" store:Type="Tables" />
+          <EntitySet Name="transactions" EntityType="Self.transactions" Schema="public" store:Type="Tables" />
+          <EntitySet Name="users" EntityType="Self.users" Schema="public" store:Type="Tables" />
+          <AssociationSet Name="fk_createdby" Association="Self.fk_createdby">
+            <End Role="users" EntitySet="users" />
+            <End Role="users1" EntitySet="users" />
+          </AssociationSet>
+          <AssociationSet Name="fk_createdby1" Association="Self.fk_createdby1">
+            <End Role="users" EntitySet="users" />
+            <End Role="accounts" EntitySet="accounts" />
+          </AssociationSet>
+          <AssociationSet Name="fk_createdby2" Association="Self.fk_createdby2">
+            <End Role="users" EntitySet="users" />
+            <End Role="categorytypes" EntitySet="categorytypes" />
+          </AssociationSet>
+          <AssociationSet Name="fk_createdby3" Association="Self.fk_createdby3">
+            <End Role="users" EntitySet="users" />
+            <End Role="categories" EntitySet="categories" />
+          </AssociationSet>
+          <AssociationSet Name="fk_createdby4" Association="Self.fk_createdby4">
+            <End Role="users" EntitySet="users" />
+            <End Role="transactions" EntitySet="transactions" />
+          </AssociationSet>
+          <AssociationSet Name="fk_lastupdatedby" Association="Self.fk_lastupdatedby">
+            <End Role="users" EntitySet="users" />
+            <End Role="users1" EntitySet="users" />
+          </AssociationSet>
+          <AssociationSet Name="fk_lastupdatedby1" Association="Self.fk_lastupdatedby1">
+            <End Role="users" EntitySet="users" />
+            <End Role="accounts" EntitySet="accounts" />
+          </AssociationSet>
+          <AssociationSet Name="fk_lastupdatedby2" Association="Self.fk_lastupdatedby2">
+            <End Role="users" EntitySet="users" />
+            <End Role="categorytypes" EntitySet="categorytypes" />
+          </AssociationSet>
+          <AssociationSet Name="fk_lastupdatedby3" Association="Self.fk_lastupdatedby3">
+            <End Role="users" EntitySet="users" />
+            <End Role="categories" EntitySet="categories" />
+          </AssociationSet>
+          <AssociationSet Name="fk_lastupdatedby4" Association="Self.fk_lastupdatedby4">
+            <End Role="users" EntitySet="users" />
+            <End Role="transactions" EntitySet="transactions" />
+          </AssociationSet>
+          <AssociationSet Name="fk_roleid" Association="Self.fk_roleid">
+            <End Role="roles" EntitySet="roles" />
+            <End Role="users" EntitySet="users" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DataContext" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="account">
+          <Key>
+            <PropertyRef Name="accountid" />
+          </Key>
+          <Property Name="accountid" Type="Guid" Nullable="false" />
+          <Property Name="accountname" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="balance" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="accountnumber" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="bankname" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="isactive" Type="Boolean" Nullable="false" />
+          <Property Name="createdby" Type="Guid" Nullable="false" />
+          <Property Name="createddate" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="lastupdatedby" Type="Guid" />
+          <Property Name="lastupdateddate" Type="DateTime" Precision="6" />
+          <NavigationProperty Name="user" Relationship="Self.fk_createdby1" FromRole="accounts" ToRole="users" />
+          <NavigationProperty Name="user1" Relationship="Self.fk_lastupdatedby1" FromRole="accounts" ToRole="users" />
+        </EntityType>
+        <EntityType Name="category">
+          <Key>
+            <PropertyRef Name="categoryid" />
+          </Key>
+          <Property Name="categoryid" Type="Guid" Nullable="false" />
+          <Property Name="categoryname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="categorytypeuuid" Type="Guid" Nullable="false" />
+          <Property Name="createdby" Type="Guid" Nullable="false" />
+          <Property Name="createddate" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="lastupdatedby" Type="Guid" />
+          <Property Name="lastupdateddate" Type="DateTime" Precision="6" />
+          <NavigationProperty Name="user" Relationship="Self.fk_createdby3" FromRole="categories" ToRole="users" />
+          <NavigationProperty Name="user1" Relationship="Self.fk_lastupdatedby3" FromRole="categories" ToRole="users" />
+        </EntityType>
+        <EntityType Name="categorytype">
+          <Key>
+            <PropertyRef Name="categorytypeid" />
+          </Key>
+          <Property Name="categorytypeid" Type="Guid" Nullable="false" />
+          <Property Name="categorytypename" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="createdby" Type="Guid" Nullable="false" />
+          <Property Name="createddate" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="lastupdatedby" Type="Guid" />
+          <Property Name="lastupdateddate" Type="DateTime" Precision="6" />
+          <NavigationProperty Name="user" Relationship="Self.fk_createdby2" FromRole="categorytypes" ToRole="users" />
+          <NavigationProperty Name="user1" Relationship="Self.fk_lastupdatedby2" FromRole="categorytypes" ToRole="users" />
+        </EntityType>
+        <EntityType Name="role">
+          <Key>
+            <PropertyRef Name="roleid" />
+          </Key>
+          <Property Name="roleid" Type="Guid" Nullable="false" />
+          <Property Name="rolename" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="users" Relationship="Self.fk_roleid" FromRole="roles" ToRole="users" />
+        </EntityType>
+        <EntityType Name="transaction">
+          <Key>
+            <PropertyRef Name="transactionid" />
+          </Key>
+          <Property Name="transactionid" Type="Guid" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="300" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="amount" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="categoryid" Type="Guid" Nullable="false" />
+          <Property Name="createdby" Type="Guid" Nullable="false" />
+          <Property Name="createddate" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="lastupdatedby" Type="Guid" />
+          <Property Name="lastupdateddate" Type="DateTime" Precision="6" />
+          <NavigationProperty Name="user" Relationship="Self.fk_createdby4" FromRole="transactions" ToRole="users" />
+          <NavigationProperty Name="user1" Relationship="Self.fk_lastupdatedby4" FromRole="transactions" ToRole="users" />
+        </EntityType>
+        <EntityType Name="user">
+          <Key>
+            <PropertyRef Name="userid" />
+          </Key>
+          <Property Name="userid" Type="Guid" Nullable="false" />
+          <Property Name="firstname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="lastname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="roleid" Type="Guid" Nullable="false" />
+          <Property Name="username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="contactno" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="password" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="isactive" Type="Boolean" Nullable="false" />
+          <Property Name="islocked" Type="Boolean" Nullable="false" />
+          <Property Name="createdby" Type="Guid" Nullable="false" />
+          <Property Name="createddate" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="lastupdatedby" Type="Guid" />
+          <Property Name="lastupdateddate" Type="DateTime" Precision="6" />
+          <NavigationProperty Name="accounts" Relationship="Self.fk_createdby1" FromRole="users" ToRole="accounts" />
+          <NavigationProperty Name="accounts1" Relationship="Self.fk_lastupdatedby1" FromRole="users" ToRole="accounts" />
+          <NavigationProperty Name="categories" Relationship="Self.fk_createdby3" FromRole="users" ToRole="categories" />
+          <NavigationProperty Name="categories1" Relationship="Self.fk_lastupdatedby3" FromRole="users" ToRole="categories" />
+          <NavigationProperty Name="categorytypes" Relationship="Self.fk_createdby2" FromRole="users" ToRole="categorytypes" />
+          <NavigationProperty Name="categorytypes1" Relationship="Self.fk_lastupdatedby2" FromRole="users" ToRole="categorytypes" />
+          <NavigationProperty Name="role" Relationship="Self.fk_roleid" FromRole="users" ToRole="roles" />
+          <NavigationProperty Name="transactions" Relationship="Self.fk_createdby4" FromRole="users" ToRole="transactions" />
+          <NavigationProperty Name="transactions1" Relationship="Self.fk_lastupdatedby4" FromRole="users" ToRole="transactions" />
+          <NavigationProperty Name="users1" Relationship="Self.fk_createdby" FromRole="users" ToRole="users1" />
+          <NavigationProperty Name="user1" Relationship="Self.fk_createdby" FromRole="users1" ToRole="users" />
+          <NavigationProperty Name="users11" Relationship="Self.fk_lastupdatedby" FromRole="users" ToRole="users1" />
+          <NavigationProperty Name="user2" Relationship="Self.fk_lastupdatedby" FromRole="users1" ToRole="users" />
+        </EntityType>
+        <Association Name="fk_createdby1">
+          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="accounts" Type="Self.account" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="accounts">
+              <PropertyRef Name="createdby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_lastupdatedby1">
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
+          <End Role="accounts" Type="Self.account" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="accounts">
+              <PropertyRef Name="lastupdatedby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_createdby3">
+          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="categories" Type="Self.category" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="categories">
+              <PropertyRef Name="createdby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_lastupdatedby3">
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
+          <End Role="categories" Type="Self.category" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="categories">
+              <PropertyRef Name="lastupdatedby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_createdby2">
+          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="categorytypes" Type="Self.categorytype" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="categorytypes">
+              <PropertyRef Name="createdby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_lastupdatedby2">
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
+          <End Role="categorytypes" Type="Self.categorytype" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="categorytypes">
+              <PropertyRef Name="lastupdatedby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_roleid">
+          <End Role="roles" Type="Self.role" Multiplicity="1" />
+          <End Role="users" Type="Self.user" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="roles">
+              <PropertyRef Name="roleid" />
+            </Principal>
+            <Dependent Role="users">
+              <PropertyRef Name="roleid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_createdby4">
+          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="transactions" Type="Self.transaction" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="transactions">
+              <PropertyRef Name="createdby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_lastupdatedby4">
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
+          <End Role="transactions" Type="Self.transaction" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="transactions">
+              <PropertyRef Name="lastupdatedby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_createdby">
+          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="users1" Type="Self.user" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="users1">
+              <PropertyRef Name="createdby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_lastupdatedby">
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
+          <End Role="users1" Type="Self.user" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="userid" />
+            </Principal>
+            <Dependent Role="users1">
+              <PropertyRef Name="lastupdatedby" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="MDDBDefaultContext" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="accounts" EntityType="Self.account" />
+          <EntitySet Name="categories" EntityType="Self.category" />
+          <EntitySet Name="categorytypes" EntityType="Self.categorytype" />
+          <EntitySet Name="roles" EntityType="Self.role" />
+          <EntitySet Name="transactions" EntityType="Self.transaction" />
+          <EntitySet Name="users" EntityType="Self.user" />
+          <AssociationSet Name="fk_createdby1" Association="Self.fk_createdby1">
+            <End Role="users" EntitySet="users" />
+            <End Role="accounts" EntitySet="accounts" />
+          </AssociationSet>
+          <AssociationSet Name="fk_lastupdatedby1" Association="Self.fk_lastupdatedby1">
+            <End Role="users" EntitySet="users" />
+            <End Role="accounts" EntitySet="accounts" />
+          </AssociationSet>
+          <AssociationSet Name="fk_createdby3" Association="Self.fk_createdby3">
+            <End Role="users" EntitySet="users" />
+            <End Role="categories" EntitySet="categories" />
+          </AssociationSet>
+          <AssociationSet Name="fk_lastupdatedby3" Association="Self.fk_lastupdatedby3">
+            <End Role="users" EntitySet="users" />
+            <End Role="categories" EntitySet="categories" />
+          </AssociationSet>
+          <AssociationSet Name="fk_createdby2" Association="Self.fk_createdby2">
+            <End Role="users" EntitySet="users" />
+            <End Role="categorytypes" EntitySet="categorytypes" />
+          </AssociationSet>
+          <AssociationSet Name="fk_lastupdatedby2" Association="Self.fk_lastupdatedby2">
+            <End Role="users" EntitySet="users" />
+            <End Role="categorytypes" EntitySet="categorytypes" />
+          </AssociationSet>
+          <AssociationSet Name="fk_roleid" Association="Self.fk_roleid">
+            <End Role="roles" EntitySet="roles" />
+            <End Role="users" EntitySet="users" />
+          </AssociationSet>
+          <AssociationSet Name="fk_createdby4" Association="Self.fk_createdby4">
+            <End Role="users" EntitySet="users" />
+            <End Role="transactions" EntitySet="transactions" />
+          </AssociationSet>
+          <AssociationSet Name="fk_lastupdatedby4" Association="Self.fk_lastupdatedby4">
+            <End Role="users" EntitySet="users" />
+            <End Role="transactions" EntitySet="transactions" />
+          </AssociationSet>
+          <AssociationSet Name="fk_createdby" Association="Self.fk_createdby">
+            <End Role="users" EntitySet="users" />
+            <End Role="users1" EntitySet="users" />
+          </AssociationSet>
+          <AssociationSet Name="fk_lastupdatedby" Association="Self.fk_lastupdatedby">
+            <End Role="users" EntitySet="users" />
+            <End Role="users1" EntitySet="users" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DataContextStoreContainer" CdmEntityContainer="MDDBDefaultContext">
+          <EntitySetMapping Name="accounts">
+            <EntityTypeMapping TypeName="DataContext.account">
+              <MappingFragment StoreEntitySet="accounts">
+                <ScalarProperty Name="accountid" ColumnName="accountid" />
+                <ScalarProperty Name="accountname" ColumnName="accountname" />
+                <ScalarProperty Name="balance" ColumnName="balance" />
+                <ScalarProperty Name="accountnumber" ColumnName="accountnumber" />
+                <ScalarProperty Name="bankname" ColumnName="bankname" />
+                <ScalarProperty Name="isactive" ColumnName="isactive" />
+                <ScalarProperty Name="createdby" ColumnName="createdby" />
+                <ScalarProperty Name="createddate" ColumnName="createddate" />
+                <ScalarProperty Name="lastupdatedby" ColumnName="lastupdatedby" />
+                <ScalarProperty Name="lastupdateddate" ColumnName="lastupdateddate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="categories">
+            <EntityTypeMapping TypeName="DataContext.category">
+              <MappingFragment StoreEntitySet="categories">
+                <ScalarProperty Name="categoryid" ColumnName="categoryid" />
+                <ScalarProperty Name="categoryname" ColumnName="categoryname" />
+                <ScalarProperty Name="categorytypeuuid" ColumnName="categorytypeuuid" />
+                <ScalarProperty Name="createdby" ColumnName="createdby" />
+                <ScalarProperty Name="createddate" ColumnName="createddate" />
+                <ScalarProperty Name="lastupdatedby" ColumnName="lastupdatedby" />
+                <ScalarProperty Name="lastupdateddate" ColumnName="lastupdateddate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="categorytypes">
+            <EntityTypeMapping TypeName="DataContext.categorytype">
+              <MappingFragment StoreEntitySet="categorytypes">
+                <ScalarProperty Name="categorytypeid" ColumnName="categorytypeid" />
+                <ScalarProperty Name="categorytypename" ColumnName="categorytypename" />
+                <ScalarProperty Name="createdby" ColumnName="createdby" />
+                <ScalarProperty Name="createddate" ColumnName="createddate" />
+                <ScalarProperty Name="lastupdatedby" ColumnName="lastupdatedby" />
+                <ScalarProperty Name="lastupdateddate" ColumnName="lastupdateddate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="roles">
+            <EntityTypeMapping TypeName="DataContext.role">
+              <MappingFragment StoreEntitySet="roles">
+                <ScalarProperty Name="roleid" ColumnName="roleid" />
+                <ScalarProperty Name="rolename" ColumnName="rolename" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="transactions">
+            <EntityTypeMapping TypeName="DataContext.transaction">
+              <MappingFragment StoreEntitySet="transactions">
+                <ScalarProperty Name="transactionid" ColumnName="transactionid" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="categoryid" ColumnName="categoryid" />
+                <ScalarProperty Name="createdby" ColumnName="createdby" />
+                <ScalarProperty Name="createddate" ColumnName="createddate" />
+                <ScalarProperty Name="lastupdatedby" ColumnName="lastupdatedby" />
+                <ScalarProperty Name="lastupdateddate" ColumnName="lastupdateddate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="DataContext.user">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="userid" ColumnName="userid" />
+                <ScalarProperty Name="firstname" ColumnName="firstname" />
+                <ScalarProperty Name="lastname" ColumnName="lastname" />
+                <ScalarProperty Name="roleid" ColumnName="roleid" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="contactno" ColumnName="contactno" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="isactive" ColumnName="isactive" />
+                <ScalarProperty Name="islocked" ColumnName="islocked" />
+                <ScalarProperty Name="createdby" ColumnName="createdby" />
+                <ScalarProperty Name="createddate" ColumnName="createddate" />
+                <ScalarProperty Name="lastupdatedby" ColumnName="lastupdatedby" />
+                <ScalarProperty Name="lastupdateddate" ColumnName="lastupdateddate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
