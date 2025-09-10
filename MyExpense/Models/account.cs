@@ -19,9 +19,9 @@ namespace MyExpense.Models
         public decimal balance { get; set; }
         public string accountnumber { get; set; }
         public string bankname { get; set; }
-        public bool isactive { get; set; }
-        public System.Guid createdby { get; set; }
-        public System.DateTime createddate { get; set; }
+        public Nullable<bool> isactive { get; set; }
+        public Nullable<System.Guid> createdby { get; set; }
+        public Nullable<System.DateTime> createddate { get; set; }
         public Nullable<System.Guid> lastupdatedby { get; set; }
         public Nullable<System.DateTime> lastupdateddate { get; set; }
     

@@ -16,8 +16,8 @@ namespace MyExpense.Models
     {
         public System.Guid categorytypeid { get; set; }
         public string categorytypename { get; set; }
-        public System.Guid createdby { get; set; }
-        public System.DateTime createddate { get; set; }
+        public Nullable<System.Guid> createdby { get; set; }
+        public Nullable<System.DateTime> createddate { get; set; }
         public Nullable<System.Guid> lastupdatedby { get; set; }
         public Nullable<System.DateTime> lastupdateddate { get; set; }
     

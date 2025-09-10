@@ -14,9 +14,9 @@
           <Property Name="balance" Type="numeric" Precision="10" Scale="2" Nullable="false" />
           <Property Name="accountnumber" Type="varchar" MaxLength="40" />
           <Property Name="bankname" Type="varchar" MaxLength="100" />
-          <Property Name="isactive" Type="bool" Nullable="false" />
-          <Property Name="createdby" Type="uuid" Nullable="false" />
-          <Property Name="createddate" Type="timestamp" Nullable="false" />
+          <Property Name="isactive" Type="bool" />
+          <Property Name="createdby" Type="uuid" />
+          <Property Name="createddate" Type="timestamp" />
           <Property Name="lastupdatedby" Type="uuid" />
           <Property Name="lastupdateddate" Type="timestamp" />
         </EntityType>
@@ -27,8 +27,8 @@
           <Property Name="categoryid" Type="uuid" Nullable="false" />
           <Property Name="categoryname" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="categorytypeuuid" Type="uuid" Nullable="false" />
-          <Property Name="createdby" Type="uuid" Nullable="false" />
-          <Property Name="createddate" Type="timestamp" Nullable="false" />
+          <Property Name="createdby" Type="uuid" />
+          <Property Name="createddate" Type="timestamp" />
           <Property Name="lastupdatedby" Type="uuid" />
           <Property Name="lastupdateddate" Type="timestamp" />
         </EntityType>
@@ -38,8 +38,8 @@
           </Key>
           <Property Name="categorytypeid" Type="uuid" Nullable="false" />
           <Property Name="categorytypename" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="createdby" Type="uuid" Nullable="false" />
-          <Property Name="createddate" Type="timestamp" Nullable="false" />
+          <Property Name="createdby" Type="uuid" />
+          <Property Name="createddate" Type="timestamp" />
           <Property Name="lastupdatedby" Type="uuid" />
           <Property Name="lastupdateddate" Type="timestamp" />
         </EntityType>
@@ -58,8 +58,8 @@
           <Property Name="description" Type="varchar" MaxLength="300" Nullable="false" />
           <Property Name="amount" Type="numeric" Precision="10" Scale="2" Nullable="false" />
           <Property Name="categoryid" Type="uuid" Nullable="false" />
-          <Property Name="createdby" Type="uuid" Nullable="false" />
-          <Property Name="createddate" Type="timestamp" Nullable="false" />
+          <Property Name="createdby" Type="uuid" />
+          <Property Name="createddate" Type="timestamp" />
           <Property Name="lastupdatedby" Type="uuid" />
           <Property Name="lastupdateddate" Type="timestamp" />
         </EntityType>
@@ -75,15 +75,15 @@
           <Property Name="email" Type="varchar" MaxLength="100" />
           <Property Name="contactno" Type="varchar" MaxLength="15" />
           <Property Name="password" Type="varchar" MaxLength="200" />
-          <Property Name="isactive" Type="bool" Nullable="false" />
-          <Property Name="islocked" Type="bool" Nullable="false" />
-          <Property Name="createdby" Type="uuid" Nullable="false" />
-          <Property Name="createddate" Type="timestamp" Nullable="false" />
+          <Property Name="isactive" Type="bool" />
+          <Property Name="islocked" Type="bool" />
+          <Property Name="createdby" Type="uuid" />
+          <Property Name="createddate" Type="timestamp" />
           <Property Name="lastupdatedby" Type="uuid" />
           <Property Name="lastupdateddate" Type="timestamp" />
         </EntityType>
         <Association Name="fk_createdby">
-          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
           <End Role="users1" Type="Self.users" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="users">
@@ -95,7 +95,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="fk_createdby1">
-          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
           <End Role="accounts" Type="Self.accounts" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="users">
@@ -107,7 +107,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="fk_createdby2">
-          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
           <End Role="categorytypes" Type="Self.categorytypes" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="users">
@@ -119,7 +119,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="fk_createdby3">
-          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
           <End Role="categories" Type="Self.categories" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="users">
@@ -131,7 +131,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="fk_createdby4">
-          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
           <End Role="transactions" Type="Self.transactions" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="users">
@@ -280,9 +280,9 @@
           <Property Name="balance" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
           <Property Name="accountnumber" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
           <Property Name="bankname" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="isactive" Type="Boolean" Nullable="false" />
-          <Property Name="createdby" Type="Guid" Nullable="false" />
-          <Property Name="createddate" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="isactive" Type="Boolean" />
+          <Property Name="createdby" Type="Guid" />
+          <Property Name="createddate" Type="DateTime" Precision="6" />
           <Property Name="lastupdatedby" Type="Guid" />
           <Property Name="lastupdateddate" Type="DateTime" Precision="6" />
           <NavigationProperty Name="user" Relationship="Self.fk_createdby1" FromRole="accounts" ToRole="users" />
@@ -295,8 +295,8 @@
           <Property Name="categoryid" Type="Guid" Nullable="false" />
           <Property Name="categoryname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="categorytypeuuid" Type="Guid" Nullable="false" />
-          <Property Name="createdby" Type="Guid" Nullable="false" />
-          <Property Name="createddate" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="createdby" Type="Guid" />
+          <Property Name="createddate" Type="DateTime" Precision="6" />
           <Property Name="lastupdatedby" Type="Guid" />
           <Property Name="lastupdateddate" Type="DateTime" Precision="6" />
           <NavigationProperty Name="user" Relationship="Self.fk_createdby3" FromRole="categories" ToRole="users" />
@@ -308,8 +308,8 @@
           </Key>
           <Property Name="categorytypeid" Type="Guid" Nullable="false" />
           <Property Name="categorytypename" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="createdby" Type="Guid" Nullable="false" />
-          <Property Name="createddate" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="createdby" Type="Guid" />
+          <Property Name="createddate" Type="DateTime" Precision="6" />
           <Property Name="lastupdatedby" Type="Guid" />
           <Property Name="lastupdateddate" Type="DateTime" Precision="6" />
           <NavigationProperty Name="user" Relationship="Self.fk_createdby2" FromRole="categorytypes" ToRole="users" />
@@ -331,8 +331,8 @@
           <Property Name="description" Type="String" MaxLength="300" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="amount" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
           <Property Name="categoryid" Type="Guid" Nullable="false" />
-          <Property Name="createdby" Type="Guid" Nullable="false" />
-          <Property Name="createddate" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="createdby" Type="Guid" />
+          <Property Name="createddate" Type="DateTime" Precision="6" />
           <Property Name="lastupdatedby" Type="Guid" />
           <Property Name="lastupdateddate" Type="DateTime" Precision="6" />
           <NavigationProperty Name="user" Relationship="Self.fk_createdby4" FromRole="transactions" ToRole="users" />
@@ -350,10 +350,10 @@
           <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="contactno" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
           <Property Name="password" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="isactive" Type="Boolean" Nullable="false" />
-          <Property Name="islocked" Type="Boolean" Nullable="false" />
-          <Property Name="createdby" Type="Guid" Nullable="false" />
-          <Property Name="createddate" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="isactive" Type="Boolean" />
+          <Property Name="islocked" Type="Boolean" />
+          <Property Name="createdby" Type="Guid" />
+          <Property Name="createddate" Type="DateTime" Precision="6" />
           <Property Name="lastupdatedby" Type="Guid" />
           <Property Name="lastupdateddate" Type="DateTime" Precision="6" />
           <NavigationProperty Name="accounts" Relationship="Self.fk_createdby1" FromRole="users" ToRole="accounts" />
@@ -371,7 +371,7 @@
           <NavigationProperty Name="user2" Relationship="Self.fk_lastupdatedby" FromRole="users1" ToRole="users" />
         </EntityType>
         <Association Name="fk_createdby1">
-          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
           <End Role="accounts" Type="Self.account" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="users">
@@ -395,7 +395,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="fk_createdby3">
-          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
           <End Role="categories" Type="Self.category" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="users">
@@ -419,7 +419,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="fk_createdby2">
-          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
           <End Role="categorytypes" Type="Self.categorytype" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="users">
@@ -455,7 +455,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="fk_createdby4">
-          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
           <End Role="transactions" Type="Self.transaction" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="users">
@@ -479,7 +479,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="fk_createdby">
-          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
           <End Role="users1" Type="Self.user" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="users">
@@ -502,7 +502,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="MDDBDefaultContext" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="MEDBDefaultContext" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="accounts" EntityType="Self.account" />
           <EntitySet Name="categories" EntityType="Self.category" />
           <EntitySet Name="categorytypes" EntityType="Self.categorytype" />
@@ -559,7 +559,7 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="DataContextStoreContainer" CdmEntityContainer="MDDBDefaultContext">
+        <EntityContainerMapping StorageEntityContainer="DataContextStoreContainer" CdmEntityContainer="MEDBDefaultContext">
           <EntitySetMapping Name="accounts">
             <EntityTypeMapping TypeName="DataContext.account">
               <MappingFragment StoreEntitySet="accounts">

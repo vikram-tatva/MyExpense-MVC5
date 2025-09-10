@@ -18,8 +18,8 @@ namespace MyExpense.Models
         public string description { get; set; }
         public decimal amount { get; set; }
         public System.Guid categoryid { get; set; }
-        public System.Guid createdby { get; set; }
-        public System.DateTime createddate { get; set; }
+        public Nullable<System.Guid> createdby { get; set; }
+        public Nullable<System.DateTime> createddate { get; set; }
         public Nullable<System.Guid> lastupdatedby { get; set; }
         public Nullable<System.DateTime> lastupdateddate { get; set; }
     

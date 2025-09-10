@@ -170,28 +170,28 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\account.cs">
-      <DependentUpon>MEDataModel.tt</DependentUpon>
+      <DependentUpon>MEDBContext.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\category.cs">
-      <DependentUpon>MEDataModel.tt</DependentUpon>
+      <DependentUpon>MEDBContext.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\categorytype.cs">
-      <DependentUpon>MEDataModel.tt</DependentUpon>
+      <DependentUpon>MEDBContext.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\MEDataModel.Context.cs">
+    <Compile Include="Models\MEDBContext.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>MEDataModel.Context.tt</DependentUpon>
+      <DependentUpon>MEDBContext.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\MEDataModel.cs">
+    <Compile Include="Models\MEDBContext.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>MEDataModel.tt</DependentUpon>
+      <DependentUpon>MEDBContext.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\MEDataModel.Designer.cs">
+    <Compile Include="Models\MEDBContext.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>MEDataModel.edmx</DependentUpon>
+      <DependentUpon>MEDBContext.edmx</DependentUpon>
     </Compile>
     <Compile Include="Models\Metadata\AccountMetadata.cs" />
     <Compile Include="Models\Metadata\CategoryMetadata.cs" />
@@ -200,13 +200,13 @@
     <Compile Include="Models\Metadata\TransactionMetadata.cs" />
     <Compile Include="Models\Metadata\UserMedadata.cs" />
     <Compile Include="Models\role.cs">
-      <DependentUpon>MEDataModel.tt</DependentUpon>
+      <DependentUpon>MEDBContext.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\transaction.cs">
-      <DependentUpon>MEDataModel.tt</DependentUpon>
+      <DependentUpon>MEDBContext.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\user.cs">
-      <DependentUpon>MEDataModel.tt</DependentUpon>
+      <DependentUpon>MEDBContext.tt</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -230,15 +230,15 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
-    <Content Include="Models\MEDataModel.Context.tt">
+    <Content Include="Models\MEDBContext.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>MEDataModel.edmx</DependentUpon>
-      <LastGenOutput>MEDataModel.Context.cs</LastGenOutput>
+      <DependentUpon>MEDBContext.edmx</DependentUpon>
+      <LastGenOutput>MEDBContext.Context.cs</LastGenOutput>
     </Content>
-    <Content Include="Models\MEDataModel.tt">
+    <Content Include="Models\MEDBContext.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>MEDataModel.edmx</DependentUpon>
-      <LastGenOutput>MEDataModel.cs</LastGenOutput>
+      <DependentUpon>MEDBContext.edmx</DependentUpon>
+      <LastGenOutput>MEDBContext.cs</LastGenOutput>
     </Content>
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
@@ -246,12 +246,12 @@
     <Content Include="Scripts\bootstrap.esm.min.js" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
-    <EntityDeploy Include="Models\MEDataModel.edmx">
+    <EntityDeploy Include="Models\MEDBContext.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>MEDataModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>MEDBContext.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <Content Include="Models\MEDataModel.edmx.diagram">
-      <DependentUpon>MEDataModel.edmx</DependentUpon>
+    <Content Include="Models\MEDBContext.edmx.diagram">
+      <DependentUpon>MEDBContext.edmx</DependentUpon>
     </Content>
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />

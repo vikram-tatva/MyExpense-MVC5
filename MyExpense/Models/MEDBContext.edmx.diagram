@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="98c1547b82c846ce846ea27ba9d524e9" Name="Diagram1">
+      <Diagram DiagramId="2339ee9236de4e92abef3ebbd5af0cda" Name="Diagram1">
         <EntityTypeShape EntityType="DataContext.account" Width="1.5" PointX="5.25" PointY="1.5" IsExpanded="true" />
         <EntityTypeShape EntityType="DataContext.category" Width="1.5" PointX="5.25" PointY="5.625" IsExpanded="true" />
         <EntityTypeShape EntityType="DataContext.categorytype" Width="1.5" PointX="5.25" PointY="9.125" IsExpanded="true" />
