@@ -13,10 +13,10 @@ namespace MyExpense.Models
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class MDDBDefaultContext : DbContext
+    public partial class MEDBDefaultContext : DbContext
     {
-        public MDDBDefaultContext()
-            : base("name=MDDBDefaultContext")
+        public MEDBDefaultContext()
+            : base("name=MEDBDefaultContext")
         {
         }
     

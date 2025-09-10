@@ -12,7 +12,7 @@ namespace MyExpense.Controllers
 {
     public class RoleController : Controller
     {
-        private MDDBDefaultContext db = new MDDBDefaultContext();
+        private MEDBDefaultContext db = new MEDBDefaultContext();
 
         // GET: Role
         public ActionResult Index()
