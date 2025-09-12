@@ -19,21 +19,7 @@ namespace MyExpense.Controllers
         {
             return View(db.roles.ToList());
         }
-
-        // GET: Role/Details/5
-        public ActionResult Details(Guid? id)
-        {
-            if (id == null)
-            {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-            role role = db.roles.Find(id);
-            if (role == null)
-            {
-                return HttpNotFound();
-            }
-            return View(role);
-        }
+                
 
         // GET: Role/Create
         public ActionResult Create()

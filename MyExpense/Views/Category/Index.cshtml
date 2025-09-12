@@ -1,39 +1,74 @@
 ﻿@model IEnumerable<MyExpense.Models.category>
 
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Category List";
 }
 
-<h2>Index</h2>
+<div class="container-fluid">
+    <div class="m-2 text-right">
+        <a class="btn btn-success btn-close" href="@Url.Action("Create", "Category")">
+            <i class="fas fa-plus"></i>
+            <span>New</span>
+        </a>
+    </div>
 
-<p>
-    @Html.ActionLink("Create New", "Create")
-</p>
-<table class="table">
-    <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.categoryname)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.categorytypeid)
-        </th>
-        <th></th>
-    </tr>
-
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.categoryname)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.categorytype.categorytypename)
-        </td>
-        <td>
-            @Html.ActionLink("Edit", "Edit", new { id=item.categoryid }) |
-            @Html.ActionLink("Details", "Details", new { id=item.categoryid }) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.categoryid })
-        </td>
-    </tr>
-}
-
-</table>
+    <!-- DataTales Example -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+                <div class="input-group">
+                    <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..."
+                           aria-label="Search" aria-describedby="basic-addon2">
+                    <div class="input-group-append">
+                        <button class="btn btn-primary" type="button">
+                            <i class="fas fa-search fa-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.categoryname)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.categorytypeid)
+                            </th>
+                            <th class="w-20 text-nowrap"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.categoryname)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.categorytype.categorytypename)
+                                </td>
+                                <td>
+                                    <div class="text-center">
+                                        <a class="btn btn-primary btn-circle" href="@Url.Action("Edit", "Category", new { id=item.categoryid })">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a class="btn btn-info btn-circle" href="@Url.Action("Details", "Category", new { id=item.categoryid })">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                        <a class="btn btn-danger btn-circle" href="@Url.Action("Delete", "Category", new { id=item.categoryid })">
+                                            <i class="fa fa-times"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

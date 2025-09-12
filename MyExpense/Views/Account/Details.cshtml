@@ -1,57 +1,76 @@
 ﻿@model MyExpense.Models.account
 
 @{
-    ViewBag.Title = "Details";
+    ViewBag.Title = "Account Details";
 }
 
-<h2>Details</h2>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-7">
+            <div class="card o-hidden border-0 shadow-lg my-5">
+                <div class="card-body p-0">
+                    <!-- Nested Row within Card Body -->
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="p-5">
+                                <dl class="dl-horizontal">
+                                    <dt>
+                                        @Html.DisplayNameFor(model => model.accountname)
+                                    </dt>
 
-<div>
-    <h4>account</h4>
-    <hr />
-    <dl class="dl-horizontal">
-        <dt>
-            @Html.DisplayNameFor(model => model.accountname)
-        </dt>
+                                    <dd>
+                                        @Html.DisplayFor(model => model.accountname)
+                                    </dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.accountname)
-        </dd>
+                                    <dt>
+                                        @Html.DisplayNameFor(model => model.balance)
+                                    </dt>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.balance)
-        </dt>
+                                    <dd>
+                                        @Html.DisplayFor(model => model.balance)
+                                    </dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.balance)
-        </dd>
+                                    <dt>
+                                        @Html.DisplayNameFor(model => model.accountnumber)
+                                    </dt>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.accountnumber)
-        </dt>
+                                    <dd>
+                                        @Html.DisplayFor(model => model.accountnumber)
+                                    </dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.accountnumber)
-        </dd>
+                                    <dt>
+                                        @Html.DisplayNameFor(model => model.bankname)
+                                    </dt>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.bankname)
-        </dt>
+                                    <dd>
+                                        @Html.DisplayFor(model => model.bankname)
+                                    </dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.bankname)
-        </dd>
+                                    <dt>
+                                        @Html.DisplayNameFor(model => model.isactive)
+                                    </dt>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.isactive)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.isactive)
-        </dd>
-    </dl>
+                                    <dd>
+                                        @Html.DisplayFor(model => model.isactive)
+                                    </dd>
+                                </dl>
+                                <div class="text-right">
+                                    <div class="col-sm-3 d-inline-block mt-3">
+                                        <a href="@Url.Action("Edit", "Account", new { id =  Model.accountid })">
+                                            <input type="button" value="Edit" class="btn btn-info btn-user btn-block" />
+                                        </a>
+                                    </div>
+                                    <div class="col-sm-3 d-inline-block mt-3">
+                                        <a href="@Url.Action("Index", "Account")">
+                                            <input type="button" value="Cancel" class="btn btn-secondary btn-user btn-block" />
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-<p>
-    @Html.ActionLink("Edit", "Edit", new { id = Model.accountid }) |
-    @Html.ActionLink("Back to List", "Index")
-</p>

@@ -21,21 +21,6 @@ namespace MyExpense.Controllers
             return View(categorytypes.ToList());
         }
 
-        // GET: CategoryType/Details/5
-        public ActionResult Details(Guid? id)
-        {
-            if (id == null)
-            {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-            categorytype categorytype = db.categorytypes.Find(id);
-            if (categorytype == null)
-            {
-                return HttpNotFound();
-            }
-            return View(categorytype);
-        }
-
         // GET: CategoryType/Create
         public ActionResult Create()
         {
