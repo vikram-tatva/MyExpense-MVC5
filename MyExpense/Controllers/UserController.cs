@@ -10,6 +10,7 @@ using MyExpense.Models;
 
 namespace MyExpense.Controllers
 {
+    [Authorize]
     public class UserController : Controller
     {
         private MEDBDefaultContext db = new MEDBDefaultContext();
