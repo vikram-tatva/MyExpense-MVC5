@@ -55,6 +55,9 @@
     <Reference Include="EntityFramework6.Npgsql, Version=6.4.3.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework6.Npgsql.6.4.3\lib\net461\EntityFramework6.Npgsql.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.4\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.1.0.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
     </Reference>
@@ -175,6 +178,8 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Helper\Crypto\CryptoHelper.cs" />
+    <Compile Include="Helper\Password\PasswordHelper.cs" />
     <Compile Include="Models\account.cs">
       <DependentUpon>MEDBContext.tt</DependentUpon>
     </Compile>
@@ -202,6 +207,7 @@
     <Compile Include="Models\Metadata\AccountMetadata.cs" />
     <Compile Include="Models\Metadata\CategoryMetadata.cs" />
     <Compile Include="Models\Metadata\CategoryTypeMetadata.cs" />
+    <Compile Include="Models\Metadata\LoginMetadata.cs" />
     <Compile Include="Models\Metadata\RoleMetadata.cs" />
     <Compile Include="Models\Metadata\TransactionMetadata.cs" />
     <Compile Include="Models\Metadata\UserMedadata.cs" />
@@ -214,7 +220,7 @@
     <Compile Include="Models\user.cs">
       <DependentUpon>MEDBContext.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\ViewModel\Login.cs" />
+    <Compile Include="Models\ViewModel\LoginViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

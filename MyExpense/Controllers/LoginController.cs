@@ -1,9 +1,12 @@
-﻿using MyExpense.Models;
+﻿using MyExpense.Helper.Crypto;
+using MyExpense.Helper.Password;
+using MyExpense.Models;
 using MyExpense.Models.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using System.Web.Helpers;
 using System.Web.Mvc;
 using System.Web.Security;
 
@@ -20,20 +23,22 @@ namespace MyExpense.Controllers
         }
 
         [HttpPost]
-        public ActionResult Login([Bind(Include = "Username,Password")] Login login)
+        public ActionResult Login([Bind(Include = "Username,Password,RememberMe")] LoginViewModel login)
         {
             if (ModelState.IsValid)
             {
-                bool isAuthenticated = db.users.Any(u => u.username == login.Username && u.password == login.Password);
-                if (!isAuthenticated)
+                user user = db.users.FirstOrDefault(u => u.username == login.Username);
+
+                if (user == null || !PasswordHelper.VerifyPassword(user.password, login.Password))
                 {
                     ModelState.AddModelError("", "Invalid username or password.");
                     return View(login);
                 }
 
-                FormsAuthentication.SetAuthCookie(login.Username, false);
-                // Perform authentication logic here
-                // If successful, redirect to the dashboard or home page
+                Session["UserID"] = CryptoHelper.Encrypt(user.userid.ToString());
+                Session["UserFullName"] = user.firstname + " " + user.lastname;
+
+                FormsAuthentication.SetAuthCookie(CryptoHelper.Encrypt(user.userid.ToString()), login.RememberMe);
                 return RedirectToAction("Index", "Home");
             }
             // If we got this far, something failed; redisplay form
@@ -43,7 +48,6 @@ namespace MyExpense.Controllers
         public ActionResult Logout()
         {
             FormsAuthentication.SignOut();
-            // Clear session or authentication cookies here
             return RedirectToAction("Login");
         }
 

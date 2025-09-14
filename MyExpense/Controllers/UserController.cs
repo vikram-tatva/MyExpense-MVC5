@@ -6,6 +6,7 @@ using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Mvc;
+using MyExpense.Helper.Password;
 using MyExpense.Models;
 
 namespace MyExpense.Controllers
@@ -56,6 +57,9 @@ namespace MyExpense.Controllers
             if (ModelState.IsValid)
             {
                 user.userid = Guid.NewGuid();
+                user.password = PasswordHelper.HashPassword(user.password);
+                user.isactive = true;
+                user.islocked = false;
                 db.users.Add(user);
                 db.SaveChanges();
                 return RedirectToAction("Index");
@@ -90,7 +94,7 @@ namespace MyExpense.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit([Bind(Include = "userid,firstname,lastname,roleid,username,email,contactno,password,isactive,islocked,createdby,createddate,lastupdatedby,lastupdateddate")] user user)
+        public ActionResult Edit([Bind(Include = "userid,firstname,lastname,roleid,username,email,contactno,isactive,islocked")] user user)
         {
             if (ModelState.IsValid)
             {
