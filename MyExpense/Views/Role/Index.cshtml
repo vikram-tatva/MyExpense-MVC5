@@ -33,6 +33,7 @@
                     <thead>
                         <tr>
                             <th>@Html.DisplayNameFor(model => model.rolename)</th>
+                            <th>@Html.DisplayNameFor(model => model.rolecode)</th>
                             <th class="w-20 text-nowrap"></th>
                         </tr>
                     </thead>
@@ -41,6 +42,7 @@
                         {
                             <tr>
                                 <td>@Html.DisplayFor(modelItem => item.rolename)</td>
+                                <td>@Html.DisplayFor(modelItem => item.rolecode)</td>
                                 <td>
                                     <div class="text-center">
                                         <a class="btn btn-primary btn-circle" href="@Url.Action("Edit", "Role", new { id=item.roleid })">

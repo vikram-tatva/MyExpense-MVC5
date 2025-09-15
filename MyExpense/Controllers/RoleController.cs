@@ -33,7 +33,7 @@ namespace MyExpense.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create([Bind(Include = "roleid,rolename")] role role)
+        public ActionResult Create([Bind(Include = "roleid,rolename,rolecode")] role role)
         {
             if (ModelState.IsValid)
             {
@@ -66,7 +66,7 @@ namespace MyExpense.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit([Bind(Include = "roleid,rolename")] role role)
+        public ActionResult Edit([Bind(Include = "roleid,rolename,rolecode")] role role)
         {
             if (ModelState.IsValid)
             {

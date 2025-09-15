@@ -22,6 +22,7 @@ namespace MyExpense.Models
     
         public System.Guid roleid { get; set; }
         public string rolename { get; set; }
+        public string rolecode { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<user> users { get; set; }

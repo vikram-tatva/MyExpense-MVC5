@@ -49,6 +49,7 @@
           </Key>
           <Property Name="roleid" Type="uuid" Nullable="false" />
           <Property Name="rolename" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="rolecode" Type="varchar" MaxLength="10" Nullable="false" />
         </EntityType>
         <EntityType Name="transactions">
           <Key>
@@ -356,6 +357,7 @@
           <Property Name="roleid" Type="Guid" Nullable="false" />
           <Property Name="rolename" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="users" Relationship="Self.fk_roleid" FromRole="roles" ToRole="users" />
+          <Property Name="rolecode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="transaction">
           <Key>
@@ -671,6 +673,7 @@
           <EntitySetMapping Name="roles">
             <EntityTypeMapping TypeName="DataContext.role">
               <MappingFragment StoreEntitySet="roles">
+                <ScalarProperty Name="rolecode" ColumnName="rolecode" />
                 <ScalarProperty Name="roleid" ColumnName="roleid" />
                 <ScalarProperty Name="rolename" ColumnName="rolename" />
               </MappingFragment>

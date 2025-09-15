@@ -30,13 +30,26 @@
                                             @Html.ValidationMessageFor(model => model.rolename, "", new { @class = "text-danger" })
                                         </div>
                                     </div>
+                                    <div class="form-group row">
+                                        <div class="col-sm-12 mb-3 mb-sm-0">
+                                            @Html.EditorFor(model => model.rolecode, new
+                                           {
+                                               htmlAttributes = new
+                                               {
+                                                   @class = "form-control form-control-user",
+                                                   @placeholder = @Html.DisplayNameFor(model => model.rolecode)
+                                               }
+                                           })
+                                            @Html.ValidationMessageFor(model => model.rolecode, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
                                     <div class="form-group row justify-content-end">
                                         <div class="col-sm-3 mb-3 mb-sm-0">
                                             <input type="submit" value="Save" class="btn btn-primary btn-user btn-block" />
                                         </div>
                                         <div class="col-sm-3 mb-3 mb-sm-0">
                                             <a href="@Url.Action("Index", "Role")">
-                                              <input type="button" value="Cancel" class="btn btn-secondary btn-user btn-block" />
+                                                <input type="button" value="Cancel" class="btn btn-secondary btn-user btn-block" />
                                             </a>
                                         </div>
                                     </div>
